@@ -1,10 +1,8 @@
 import io
 import json
-
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
-
 from app import vlm
 from app.main import app
 
