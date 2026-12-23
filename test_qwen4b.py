@@ -90,6 +90,7 @@ output = processor.batch_decode(
     clean_up_tokenization_spaces=False,
 )
 
+
 print("=" * 60)
 print("QWEN3-VL-4B RESPONSE")
 print("=" * 60)
