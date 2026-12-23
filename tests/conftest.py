@@ -6,7 +6,6 @@ from PIL import Image
 from app import vlm
 from app.main import app
 
-
 @pytest.fixture
 def client():
     return TestClient(app)
