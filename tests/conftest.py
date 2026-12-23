@@ -17,7 +17,6 @@ def jpeg(size=(1200, 800), color="gray") -> bytes:
     Image.new("RGB", size, color).save(b, "JPEG")
     return b.getvalue()
 
-
 def post(client, raw=None, **data):
     return client.post("/analyze", files={"image": ("a.jpg", raw if raw is not None else jpeg(), "image/jpeg")}, data=data)
 
