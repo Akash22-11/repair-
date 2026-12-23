@@ -44,7 +44,6 @@ class Stub:
             raise v
         return v if isinstance(v, str) else json.dumps(v)
 
-
 @pytest.fixture
 def stub(monkeypatch):
     def install(p1, p2=None):
