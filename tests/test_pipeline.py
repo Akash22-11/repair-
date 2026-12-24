@@ -6,10 +6,8 @@ from app import config, parsing, pipeline, prompts, safety
 from app.errors import InvalidModelOutput
 from tests.conftest import P1, P2, post
 
-
 def j(r):
     return r.json()
-
 
 def test_problem_detected_full_flow(client, stub):
     s = stub(P1, P2)
