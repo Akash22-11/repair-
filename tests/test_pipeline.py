@@ -17,7 +17,7 @@ def test_problem_detected_full_flow(client, stub):
     assert "The hanger is probably bent" not in d["observations"]        
     assert "The hanger is probably bent" in d["possible_causes"]
     assert d["confidence"] == 0.6 and d["review"]["verdict"] == "weakened" and d["review"]["initial_confidence"] == 0.9
-    assert d["meta"]["second_pass"] is True and len(s.calls) == 2           # never more than two model calls
+    assert d["meta"]["second_pass"] is True and len(s.calls) == 2          
     assert d["risk"] == "low" and d["safety_warning"]
 
 
