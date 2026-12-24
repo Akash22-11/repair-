@@ -14,7 +14,7 @@ def test_problem_detected_full_flow(client, stub):
     d = j(r)
     assert r.status_code == 200 and d["status"] == "problem_detected"
     assert d["location"] == {"x": 0.61, "y": 0.43, "width": 0.18, "height": 0.22}
-    assert "The hanger is probably bent" not in d["observations"]          # inference moved out
+    assert "The hanger is probably bent" not in d["observations"]        
     assert "The hanger is probably bent" in d["possible_causes"]
     assert d["confidence"] == 0.6 and d["review"]["verdict"] == "weakened" and d["review"]["initial_confidence"] == 0.9
     assert d["meta"]["second_pass"] is True and len(s.calls) == 2           # never more than two model calls
