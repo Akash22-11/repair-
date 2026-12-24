@@ -29,7 +29,6 @@ def test_no_obvious_problem_is_not_proof_of_health(client, stub):
     assert d["confidence"] <= 0.9 and pipeline.NO_PROBLEM_NOTE in d["recommended_action"]
     assert len(s.calls) == 1                                                  # no review of a "nothing found" result
 
-
 def test_insufficient_evidence(client, stub):
     stub(dict(P1, status="insufficient_visual_evidence", evidence_sufficient=False, problem="", confidence=0.8))
     d = j(post(client))
