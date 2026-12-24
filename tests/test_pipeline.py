@@ -120,7 +120,7 @@ def test_invalid_json_is_controlled(client, stub, bad):
     stub(bad)
     r = post(client)
     assert r.status_code == 502 and j(r)["error"] == "invalid_model_output"
-    assert "cannot help" not in r.text and "request_id" in j(r)               # raw output never exposed
+    assert "cannot help" not in r.text and "request_id" in j(r)              
 
 
 def test_fenced_and_chatty_json_is_accepted(client, stub):
