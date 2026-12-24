@@ -157,7 +157,7 @@ def test_bbox_modes(monkeypatch):
     monkeypatch.setattr(config, "BBOX_MODE", "pixel")
     assert pipeline.to_location([80, 40, 240, 120], 800, 400) == {"x": 0.1, "y": 0.1, "width": 0.2, "height": 0.2}
     assert pipeline.to_location([0.1, 0.1, 0.3, 0.3], 800, 400) == {"x": 0.1, "y": 0.1, "width": 0.2, "height": 0.2}
-    assert pipeline.to_location([780, 0, 810, 100], 800, 400)["width"] == pytest.approx(0.025, abs=0.001)  # tiny overshoot clamped
+    assert pipeline.to_location([780, 0, 810, 100], 800, 400)["width"] == pytest.approx(0.025, abs=0.001)  
 
 
 # ---------------- second pass ----------------
