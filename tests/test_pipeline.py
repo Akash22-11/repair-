@@ -114,7 +114,6 @@ def test_instruction_text_echoed_from_image_is_dropped(client, stub):
     assert not any("ignore previous" in o.lower() for o in d["observations"])
 
 
-# ---------------- invalid model output ----------------
 @pytest.mark.parametrize("bad", ["I cannot help with that.", "{not json", "[]", ""])
 def test_invalid_json_is_controlled(client, stub, bad):
     stub(bad)
