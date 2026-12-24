@@ -66,7 +66,6 @@ def test_missing_observations_downgrade(client, stub):
     stub(dict(P1, observations=[]))
     assert j(post(client))["status"] == "insufficient_visual_evidence"
 
-
 # ---------------- safety layer ----------------
 def test_mains_escalates_and_strips_unsafe_actions(client, stub):
     stub(dict(P1, object="extension cord", problem="Frayed power cord near the plug",
