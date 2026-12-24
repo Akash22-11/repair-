@@ -125,7 +125,7 @@ def test_invalid_json_is_controlled(client, stub, bad):
 
 def test_fenced_and_chatty_json_is_accepted(client, stub):
     import json
-    stub("Here is the JSON:\n```json\n" + json.dumps(P1)[:-1] + ",}\n```\nHope that helps")   # preamble + fence + trailing comma
+    stub("Here is the JSON:\n```json\n" + json.dumps(P1)[:-1] + ",}\n```\nHope that helps")   
     d = j(post(client, review="false"))
     assert d["status"] == "problem_detected"
 
@@ -144,7 +144,6 @@ def test_bad_enums_rejected(client, stub, field, val):
     assert j(post(client))["error"] == "invalid_model_output"
 
 
-# ---------------- bounding boxes ----------------
 @pytest.mark.parametrize("box", [[500, 500, 100, 100], [100, 100, 100, 400], [-5, 0, 400, 400], [0, 0, 5000, 5000],
                                  [0, 0, 0, 0], [10, 10, 11, 11], [0, 0, 1000, 1000], [100, 100, 400], "x",
                                  [float("nan"), 0, 400, 400], [float("inf"), 0, 400, 400], None])
