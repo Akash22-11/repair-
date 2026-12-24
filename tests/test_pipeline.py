@@ -11,7 +11,6 @@ def j(r):
     return r.json()
 
 
-# ---------------- the four states ----------------
 def test_problem_detected_full_flow(client, stub):
     s = stub(P1, P2)
     r = post(client, question="why does it skip?")
