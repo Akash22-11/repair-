@@ -1,5 +1,4 @@
 import math
-
 import pytest
 
 from app import config, parsing, pipeline, prompts, safety
